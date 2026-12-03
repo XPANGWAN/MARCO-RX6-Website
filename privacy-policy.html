@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MARCO RX6 Android app privacy policy, data collection, account information, permissions, retention and deletion.">
+  <meta name="robots" content="index,follow">
+  <title>MARCO RX6 — Privacy Policy</title>
+  <style>
+    :root{color-scheme:dark light}*{box-sizing:border-box}body{font:16px/1.75 system-ui,-apple-system,sans-serif;max-width:850px;margin:0 auto;padding:28px 20px;background:#101216;color:#edf0f4}a{color:#80b7ff}h1,h2{line-height:1.25}h1{font-size:2rem}section{margin:28px 0}li{margin:.45em 0}.muted{color:#aeb7c3}header{border-bottom:1px solid #343943;padding-bottom:18px}footer{border-top:1px solid #343943;margin-top:36px;padding-top:18px;color:#aeb7c3}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MARCO RX6 Privacy Policy</h1>
+    <p class="muted">Effective date: 4 November 2026</p>
+    <p><a href="https://marcorx6app.dpdns.org/">MARCO RX6 official website</a> · <a href="https://github.com/XPANGWAN/Marco-RX6/blob/main/docs/delete-account.html">Account deletion information</a></p>
+  </header>
+  <main>
+    <section>
+      <h2>About this policy</h2>
+      <p>This policy explains how the MARCO RX6 Android app handles information when you use its game-library, profile, account, notification, Blogger and Google Drive features. For privacy questions, contact <a href="mailto:xpangwan@gmail.com">xpangwan@gmail.com</a>.</p>
+    </section>
+    <section>
+      <h2>Information handled by the app</h2>
+      <ul>
+        <li><strong>Firebase account information:</strong> when you use an account, Firebase Authentication processes an account identifier and the sign-in information supplied by your chosen provider. Email sign-up uses your email address; Google sign-in uses information returned by Google. The app can also create an anonymous Firebase guest identifier automatically.</li>
+        <li><strong>Cloud account profile:</strong> the app stores your Firebase UID, anonymous-account status, account timestamps, and, when available, your email address, display name and profile photo URL in your Firestore user record. The current app flow does not upload your local game library, local nickname/avatar files, or device preferences as a cloud profile.</li>
+        <li><strong>On-device information:</strong> the game library, locally selected nickname and avatar, appearance and language preferences, notification preferences, cover cache and files you choose to download are stored locally on your device. These local items are not automatically uploaded as a single library to Firebase.</li>
+        <li><strong>Google admin features:</strong> if you choose the separate administrator sign-in, the app requests Google access for Blogger and Google Drive file operations (Blogger and drive.file scopes). This is separate from your normal MARCO RX6 Firebase account. The app uses this access to manage Blogger posts and upload cover files to the administrator's Drive.</li>
+        <li><strong>Public blog information:</strong> the app retrieves publicly available MARCO Blogger feed content to display and synchronize the game library.</li>
+        <li><strong>Downloads and notifications:</strong> downloads are initiated by you from links associated with game entries. If enabled, scheduled notifications check the public MARCO Blogger feed over HTTPS for new posts.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Why information is used</h2>
+      <p>Information is used to authenticate your account and maintain its cloud profile metadata, provide the app's local library and profile features, support administrator-authorized Blogger and Drive operations, deliver notifications you enable, and carry out downloads you request.</p>
+    </section>
+    <section>
+      <h2>Service providers and sharing</h2>
+      <p>Firebase Authentication and Cloud Firestore are provided by Google Firebase and process the account and cloud profile information described above. Google Sign-In, Blogger and Drive are Google services used only when their corresponding features are invoked. The app does not sell personal information. Information may be processed by these providers under their own terms and privacy policies. Game download links may open third-party websites chosen by you; those sites have their own privacy practices.</p>
+    </section>
+    <section>
+      <h2>Permissions and tracking</h2>
+      <p>The app requests internet access for its online features and notification permission on supported Android versions when you enable notifications. Debug builds use the Firebase App Check debug provider, which requires a developer-registered debug token if App Check enforcement is enabled. The current GitHub/Telegram sideload release build does not install the Play Integrity provider, because it is not distributed through Google Play. A future Google Play distribution build can enable the Play Integrity provider explicitly. App Check enforcement is a separate Firebase Console setting and is not enabled by this app code. If enabled, Firebase App Check may process app/device integrity signals and App Check tokens to assess whether requests come from an authorized app instance. The current app build does not integrate Firebase Analytics or Crashlytics. The app does not use advertising SDKs in the current build.</p>
+    </section>
+    <section>
+      <h2>Retention and deletion</h2>
+      <p>Cloud account and profile information is retained while the Firebase account exists, unless it is removed earlier or retention is required for security or legal reasons. You can delete your Firebase account from the account menu in the app, or submit an external request using the <a href="https://github.com/XPANGWAN/Marco-RX6/blob/main/docs/delete-account.html">account deletion information page</a>. Verified email requests are handled within 30 days.</p>
+      <p>Deleting the Firebase account removes the app's Firebase user profile and known preferences document. It does not delete your local game library, downloads, cached covers, or local device preferences; clear app storage or uninstall the app to remove those local items. It also does not delete Blogger posts or files already uploaded to the administrator's Google Drive. Those Google-hosted items must be managed separately by their owner in Blogger or Drive.</p>
+    </section>
+    <section>
+      <h2>Security</h2>
+      <p>Cloud profile documents are scoped to the authenticated Firebase UID by the app's Firestore security rules. Network requests to the app's services use HTTPS. No method of electronic storage or transmission is completely secure, but access is limited to the app features and service providers described in this policy.</p>
+    </section>
+    <section>
+      <h2>Children and changes</h2>
+      <p>MARCO RX6 is a general game-library utility and is not designed to collect personal information from children. This policy may be updated when app features or data practices change. The effective date above will be revised when material changes are made.</p>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Privacy and data deletion contact: <a href="mailto:xpangwan@gmail.com">xpangwan@gmail.com</a>.</p>
+    </section>
+  </main>
+  <footer><p>© 2026 MARCO RX6. All rights reserved.</p></footer>
+</body>
+</html>
