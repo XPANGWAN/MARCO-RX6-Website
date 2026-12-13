@@ -4,12 +4,12 @@ const DOWNLOAD_PAGE = "https://marcorx6app.dpdns.org/#download";
 export async function onRequest() {
   try {
     const response = await fetch(RELEASE_API, {
+      cache: "no-store",
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "MARCO-RX6-Website"
       },
-      cf: { cacheTtl: 60, cacheEverything: true }
     });
 
     if (!response.ok) {
@@ -35,6 +35,7 @@ export async function onRequest() {
     return Response.json({
       versionName,
       versionCode,
+      mandatory: true,
       releaseNotes: notes,
       downloadPageUrl: DOWNLOAD_PAGE,
       publishedAt: release.published_at || null,
@@ -46,7 +47,7 @@ export async function onRequest() {
       ]
     }, {
       headers: {
-        "Cache-Control": "public, max-age=60, s-maxage=60",
+        "Cache-Control": "no-store, no-cache, must-revalidate",
         "X-Content-Type-Options": "nosniff"
       }
     });
