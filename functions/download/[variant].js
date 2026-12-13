@@ -4,8 +4,8 @@ const FILES = {
   arm32: "app-armeabi-v7a-release.apk"
 };
 
-const RELEASE_API =
-  "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases/latest";
+const RELEASES_API =
+  "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20";
 
 export async function onRequest(context) {
   const variant = context.params.variant;
@@ -19,15 +19,13 @@ export async function onRequest(context) {
   }
 
   try {
-    // GitHub's API requires a User-Agent. Without it, the lookup can fail
-    // before the route ever sees the APK assets.
-    const releaseResponse = await fetch(RELEASE_API, {
+    const releaseResponse = await fetch(RELEASES_API, {
+      cache: "no-store",
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "MARCO-RX6-Website"
-      },
-      cf: { cacheTtl: 30, cacheEverything: true }
+      }
     });
 
     if (!releaseResponse.ok) {
@@ -37,35 +35,35 @@ export async function onRequest(context) {
       });
     }
 
-    const release = await releaseResponse.json();
-    if (release.draft || release.prerelease || !release.tag_name) {
+    const releases = await releaseResponse.json();
+    const release = Array.isArray(releases)
+      ? releases.find(item => !item.draft && !item.prerelease && item.tag_name)
+      : null;
+
+    if (!release) {
       return new Response("No stable release is available", {
         status: 503,
         headers: { "Cache-Control": "no-store" }
       });
     }
 
-    const assets = Array.isArray(release.assets) ? release.assets : [];
-    const asset = assets.find(item => item.name === fileName);
+    const asset = (Array.isArray(release.assets) ? release.assets : [])
+      .find(item => item.name === fileName);
 
     if (!asset || !asset.browser_download_url) {
-      return new Response(
-        "This APK variant is not available in the latest stable release",
-        {
-          status: 503,
-          headers: { "Cache-Control": "no-store" }
-        }
-      );
+      return new Response("This APK variant is not available in the latest stable release", {
+        status: 503,
+        headers: { "Cache-Control": "no-store" }
+      });
     }
 
-    // Redirect the client to GitHub's official asset URL instead of proxying
-    // a large APK through Cloudflare Workers. This supports normal browser and
-    // Android DownloadManager downloads, including byte-range resume requests.
     return new Response(null, {
       status: 302,
       headers: {
         Location: asset.browser_download_url,
-        "Cache-Control": "no-store",
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Cloudflare-CDN-Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff"
       }
     });
