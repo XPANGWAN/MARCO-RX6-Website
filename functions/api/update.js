@@ -37,7 +37,7 @@ export async function onRequest() {
     const release = await fetchLatestStableRelease();
     const versionName = String(release.tag_name).replace(/^[vV]/, "");
     const notes = String(release.body || "");
-    const codeMatch = notes.match(/(?:version\\s*code|رمز\\s*الإصدار)\\D{0,40}(\\d+)/i);
+    const codeMatch = notes.match(/(?:version\s*code|رمز\s*الإصدار)\D{0,40}(\d+)/i);
     const versionCode = codeMatch ? Number.parseInt(codeMatch[1], 10) : null;
     const assets = (Array.isArray(release.assets) ? release.assets : []).map(asset => ({
       name: asset.name,
