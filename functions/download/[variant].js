@@ -3,23 +3,30 @@ const FILES = {
   arm64: "app-arm64-v8a-release.apk",
   arm32: "app-armeabi-v7a-release.apk"
 };
+const RELEASES_API = "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20";
 
-const RELEASES_API =
-  "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20";
+function errorResponse(message, status) {
+  return new Response(message, {
+    status,
+    headers: {
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "CDN-Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Type": "text/plain; charset=utf-8"
+    }
+  });
+}
 
 export async function onRequest(context) {
-  const variant = context.params.variant;
+  const variant = String(context.params.variant || "").toLowerCase();
   const fileName = FILES[variant];
-
-  if (!fileName) {
-    return new Response("Unknown download variant", {
-      status: 404,
-      headers: { "Cache-Control": "no-store" }
-    });
+  if (!fileName) return errorResponse("Unknown APK variant. Use universal, arm64, or arm32.", 404);
+  if (context.request.method !== "GET" && context.request.method !== "HEAD") {
+    return errorResponse("Method not allowed", 405);
   }
 
   try {
-    const releaseResponse = await fetch(RELEASES_API, {
+    const response = await fetch(RELEASES_API, {
       cache: "no-store",
       headers: {
         Accept: "application/vnd.github+json",
@@ -27,35 +34,20 @@ export async function onRequest(context) {
         "User-Agent": "MARCO-RX6-Website"
       }
     });
+    if (!response.ok) return errorResponse("GitHub release lookup failed (" + response.status + "). Please try again later.", 503);
 
-    if (!releaseResponse.ok) {
-      return new Response("Release information is temporarily unavailable", {
-        status: 503,
-        headers: { "Cache-Control": "no-store" }
-      });
-    }
-
-    const releases = await releaseResponse.json();
+    const releases = await response.json();
     const release = Array.isArray(releases)
       ? releases.find(item => !item.draft && !item.prerelease && item.tag_name)
       : null;
+    if (!release) return errorResponse("No stable MARCO RX6 release is available.", 503);
 
-    if (!release) {
-      return new Response("No stable release is available", {
-        status: 503,
-        headers: { "Cache-Control": "no-store" }
-      });
-    }
-
-    const asset = (Array.isArray(release.assets) ? release.assets : [])
-      .find(item => item.name === fileName);
-
-    if (!asset || !asset.browser_download_url) {
-      return new Response("This APK variant is not available in the latest stable release", {
-        status: 503,
-        headers: { "Cache-Control": "no-store" }
-      });
-    }
+    const asset = (Array.isArray(release.assets) ? release.assets : []).find(item =>
+      item.name === fileName && item.state === "uploaded" &&
+      typeof item.browser_download_url === "string" &&
+      item.browser_download_url.startsWith("https://github.com/XPANGWAN/Marco-RX6/releases/download/")
+    );
+    if (!asset) return errorResponse("APK variant " + variant + " is missing from release " + release.tag_name + ".", 404);
 
     return new Response(null, {
       status: 302,
@@ -64,13 +56,12 @@ export async function onRequest(context) {
         "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
         "CDN-Cache-Control": "no-store",
         "Cloudflare-CDN-Cache-Control": "no-store",
+        "Content-Disposition": 'attachment; filename="' + fileName + '"',
         "X-Content-Type-Options": "nosniff"
       }
     });
-  } catch (_) {
-    return new Response("The APK download could not be started", {
-      status: 502,
-      headers: { "Cache-Control": "no-store" }
-    });
+  } catch (error) {
+    return errorResponse("The APK download could not be started: " +
+      (error instanceof Error ? error.message : "Unknown error"), 502);
   }
 }
