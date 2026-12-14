@@ -177,6 +177,23 @@
   }
   loadDownloads();
 
+  // Keep the public download cards synchronized with newly published stable releases.
+  // The API reads GitHub Releases directly, so the site does not need a rebuild per APK release.
+  let lastDownloadRefresh=0;
+  function refreshDownloadsIfDue(){
+    const now=Date.now();
+    if(now-lastDownloadRefresh<15000)return;
+    lastDownloadRefresh=now;
+    loadDownloads();
+  }
+  window.setInterval(()=>{
+    if(document.visibilityState==="visible")refreshDownloadsIfDue();
+  },60000);
+  window.addEventListener("focus",refreshDownloadsIfDue);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible")refreshDownloadsIfDue();
+  });
+
   const year=document.getElementById("year");
   if(year)year.textContent=new Date().getFullYear();
 
