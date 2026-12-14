@@ -74,7 +74,8 @@
   try{initial=localStorage.getItem("marco-rx6-language")||"en"}catch(error){}
   setLanguage(initial);
 
-  // Load the three official APK variants from the latest stable GitHub release.
+  // Load the latest stable release. If the Pages API is unavailable, fall back
+  // to GitHub's public releases API so the download section never stays stale.
   async function loadDownloads(){
     const cards=[...document.querySelectorAll(".download-card")];
     const meta=document.getElementById("release-meta");
@@ -83,44 +84,75 @@
     const messages=lang==="ar"
       ?{loading:"جارٍ التحقق من أحدث إصدار…",error:"تعذر تحميل معلومات الإصدار حالياً.",size:"حجم الملف",version:"أحدث إصدار"}
       :{loading:"Checking the latest release…",error:"Release information is temporarily unavailable.",size:"File size",version:"Latest release"};
+    if(meta)meta.textContent=messages.loading;
+
+    let release=null;
+    let source="pages";
     try{
-      const response=await fetch("/api/update",{headers:{Accept:"application/json","Cache-Control":"no-cache"}});
-      if(!response.ok)throw new Error("No published stable release");
-      const release=await response.json();
-      if(!release.versionName)throw new Error("No stable release");
-      const assets=Array.isArray(release.assets)?release.assets:[];
-      const variants=[
-        {file:"app-universal-release.apk",index:0},
-        {file:"app-arm64-v8a-release.apk",index:1},
-        {file:"app-armeabi-v7a-release.apk",index:2}
-      ];
-      if(meta)meta.textContent=messages.version+" · "+release.versionName;
-      if(releaseLink&&release.downloadPageUrl)releaseLink.href=release.downloadPageUrl;
-      variants.forEach((variant,i)=>{
-        const asset=assets.find(item=>item.name===variant.file);
-        const card=cards[i];
-        if(!card)return;
-        const size=card.querySelector(".download-size");
-        const link=card.querySelector(".download-link");
-        if(asset){
-          if(size)size.textContent=messages.size+" · "+formatBytes(asset.size);
-          if(link){link.href="/download/"+(i===0?"universal":i===1?"arm64":"arm32");link.classList.remove("is-disabled");link.removeAttribute("aria-disabled");link.querySelector("span").textContent=lang==="ar"?"تحميل النسخة":"Download APK";}
-        }else{
-          if(size)size.textContent=lang==="ar"?"لم تُرفق هذه النسخة بهذا الإصدار":"Not included in this release";
-          if(link){link.href=release.html_url||"#download";link.classList.add("is-disabled");link.setAttribute("aria-disabled","true");link.querySelector("span").textContent=lang==="ar"?"غير متاحة":"Unavailable";}
-        }
+      const response=await fetch("/api/update?ts="+Date.now(),{cache:"no-store",headers:{Accept:"application/json"}});
+      if(response.ok){
+        const data=await response.json();
+        if(data&&data.versionName&&Array.isArray(data.assets))release=data;
+      }
+    }catch(error){}
+
+    if(!release){
+      source="github";
+      const response=await fetch("https://api.github.com/repos/XPANGWAN/Marco-RX6/releases/latest",{
+        cache:"no-store",
+        headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
       });
-    }catch(error){
-      if(meta)meta.textContent=messages.error;
-      cards.forEach(card=>{
-        const size=card.querySelector(".download-size");
-        const link=card.querySelector(".download-link");
-        if(size)size.textContent=lang==="ar"?"سيظهر الحجم عند نشر الإصدار":"File size shown when released";
-        if(link){link.href="/#download";link.classList.remove("is-disabled");link.removeAttribute("aria-disabled");link.querySelector("span").textContent=lang==="ar"?"إعادة المحاولة":"Try again";}
-      });
+      if(!response.ok)throw new Error("GitHub release lookup failed: "+response.status);
+      const data=await response.json();
+      if(!data||data.draft||data.prerelease||!data.tag_name||!Array.isArray(data.assets))throw new Error("No stable release");
+      release={
+        versionName:String(data.tag_name).replace(/^[vV]/,""),
+        html_url:data.html_url,
+        assets:data.assets.map(asset=>({
+          name:asset.name,
+          size:asset.size,
+          downloadUrl:asset.browser_download_url,
+          state:asset.state
+        }))
+      };
     }
+
+    const variants=[
+      {file:"app-universal-release.apk",route:"universal",index:0},
+      {file:"app-arm64-v8a-release.apk",route:"arm64",index:1},
+      {file:"app-armeabi-v7a-release.apk",route:"arm32",index:2}
+    ];
+    if(meta)meta.textContent=messages.version+" · "+release.versionName;
+    if(releaseLink&&release.html_url)releaseLink.href=release.html_url;
+
+    variants.forEach(variant=>{
+      const asset=release.assets.find(item=>item.name===variant.file&&(item.state===undefined||item.state==="uploaded"));
+      const card=cards[variant.index];
+      if(!card)return;
+      const size=card.querySelector(".download-size");
+      const link=card.querySelector(".download-link");
+      if(asset){
+        if(size)size.textContent=messages.size+" · "+formatBytes(asset.size);
+        if(link){
+          link.href=source==="github"&&asset.downloadUrl?asset.downloadUrl:"/download/"+variant.route;
+          link.classList.remove("is-disabled");
+          link.removeAttribute("aria-disabled");
+          const label=link.querySelector("span");
+          if(label)label.textContent=lang==="ar"?"تحميل النسخة":"Download APK";
+        }
+      }else{
+        if(size)size.textContent=lang==="ar"?"لم تُرفق هذه النسخة بهذا الإصدار":"Not included in this release";
+        if(link){
+          link.href=release.html_url||"#download";
+          link.classList.add("is-disabled");
+          link.setAttribute("aria-disabled","true");
+          const label=link.querySelector("span");
+          if(label)label.textContent=lang==="ar"?"غير متاحة":"Unavailable";
+        }
+      }
+    });
   }
-  function formatBytes(bytes){
+    function formatBytes(bytes){
     if(!Number.isFinite(bytes)||bytes<=0)return "—";
     const units=["B","KB","MB","GB"];
     const index=Math.min(Math.floor(Math.log(bytes)/Math.log(1024)),units.length-1);
