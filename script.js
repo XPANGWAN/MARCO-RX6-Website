@@ -98,23 +98,40 @@
 
     if(!release){
       source="github";
-      const response=await fetch("https://api.github.com/repos/XPANGWAN/Marco-RX6/releases/latest",{
-        cache:"no-store",
-        headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
-      });
-      if(!response.ok)throw new Error("GitHub release lookup failed: "+response.status);
-      const data=await response.json();
-      if(!data||data.draft||data.prerelease||!data.tag_name||!Array.isArray(data.assets))throw new Error("No stable release");
-      release={
-        versionName:String(data.tag_name).replace(/^[vV]/,""),
-        html_url:data.html_url,
-        assets:data.assets.map(asset=>({
-          name:asset.name,
-          size:asset.size,
-          downloadUrl:asset.browser_download_url,
-          state:asset.state
-        }))
-      };
+      try{
+        const response=await fetch("https://api.github.com/repos/XPANGWAN/Marco-RX6/releases/latest",{
+          cache:"no-store",
+          headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+        });
+        if(!response.ok)throw new Error("GitHub release lookup failed: "+response.status);
+        const data=await response.json();
+        if(!data||data.draft||data.prerelease||!data.tag_name||!Array.isArray(data.assets))throw new Error("No stable release");
+        release={
+          versionName:String(data.tag_name).replace(/^[vV]/,""),
+          html_url:data.html_url,
+          assets:data.assets.map(asset=>({
+            name:asset.name,
+            size:asset.size,
+            downloadUrl:asset.browser_download_url,
+            state:asset.state
+          }))
+        };
+      }catch(error){
+        if(meta)meta.textContent=messages.error;
+        cards.forEach(card=>{
+          const size=card.querySelector(".download-size");
+          const link=card.querySelector(".download-link");
+          if(size)size.textContent=lang==="ar"?"تعذر جلب بيانات الملف":"Unable to load file details";
+          if(link){
+            link.href="https://github.com/XPANGWAN/Marco-RX6/releases/latest";
+            link.classList.remove("is-disabled");
+            link.removeAttribute("aria-disabled");
+            const label=link.querySelector("span");
+            if(label)label.textContent=lang==="ar"?"فتح صفحة الإصدارات":"Open releases";
+          }
+        });
+        return;
+      }
     }
 
     const variants=[
