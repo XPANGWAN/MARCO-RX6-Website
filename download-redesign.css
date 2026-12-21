@@ -113,3 +113,23 @@ a{-webkit-tap-highlight-color:rgba(220,230,242,.12)}
 .apk-icon{color:#dce5ef}
 .apk-icon svg,.update-icon svg{filter:drop-shadow(0 0 5px rgba(205,220,238,.12))}
 @media(prefers-reduced-motion:reduce){.phone-bottom span{transition:none}}
+
+
+/* Android app identity for APK download cards */
+.download-card{border-radius:14px;background:linear-gradient(150deg,rgba(24,31,38,.98),rgba(11,15,19,.99));}
+.download-card-featured{border-color:rgba(154,205,164,.38);background:radial-gradient(ellipse at 12% 32%,rgba(117,176,128,.10),transparent 42%),linear-gradient(145deg,#26342e,#121a19 76%);}
+.download-card-top{position:relative;z-index:1;margin-bottom:3px;}
+.download-card-tag{color:#aeb9c5;letter-spacing:1.35px;}
+.recommended-tag{border-color:rgba(164,211,172,.4);color:#c6e3cb;background:rgba(110,164,119,.09);border-radius:4px;}
+.architecture-tag{border:1px solid rgba(220,230,242,.12);border-radius:4px;}
+.apk-icon{width:60px;height:60px;margin:23px 0 12px;border-radius:15px;border:1px solid rgba(151,205,162,.28);background:linear-gradient(145deg,rgba(85,139,95,.24),rgba(34,65,43,.16) 58%,rgba(255,255,255,.025));color:#a9d9b1;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.18);position:relative;}
+.apk-icon:after{content:"";position:absolute;width:7px;height:7px;right:7px;bottom:7px;border-radius:50%;background:#9bd4a5;box-shadow:0 0 10px rgba(155,212,165,.55);border:2px solid #17231b;}
+.apk-icon svg{width:32px;height:32px;filter:drop-shadow(0 2px 5px rgba(126,190,138,.2));}
+.apk-platform-label{display:block;margin:0 0 6px;color:#8fbd98;font-size:7px;font-weight:800;letter-spacing:1.65px;line-height:1.4;}
+.download-card h3{font-size:20px;letter-spacing:-.55px;margin:0 0 9px;}
+.download-card-featured .apk-icon{border-color:rgba(166,218,174,.42);background:linear-gradient(145deg,rgba(104,164,113,.3),rgba(41,77,49,.2));}
+.download-card:hover .apk-icon{border-color:rgba(166,218,174,.55);transform:translateY(-2px);}
+.apk-icon{transition:transform .22s,border-color .22s,box-shadow .22s;}
+.download-card-bottom{position:relative;z-index:1;}
+@media(max-width:1000px){.download-card{border-radius:12px;}}
+@media(max-width:700px){.download-card{border-radius:13px;padding:21px;}.apk-icon{width:54px;height:54px;margin:18px 0 11px;}.apk-icon svg{width:29px;height:29px;}}
