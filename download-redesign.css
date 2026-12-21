@@ -176,3 +176,66 @@ a{color:inherit}
  [dir=rtl] .back-top{margin-left:0;margin-right:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Product-focused app preview */
+.hero-art{min-height:440px;background:radial-gradient(ellipse at 50% 48%,#26372b 0%,#172019 42%,#101511 78%);border-color:#35473a}
+.hero-art:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #8eae941e;border-radius:50%;box-shadow:0 0 0 34px #8eae9408,0 0 0 68px #8eae9405}
+.hero-art:after{background:linear-gradient(125deg,transparent 20%,#b7d8bc0b 20.2%,transparent 20.5%,transparent 80%,#b7d8bc0a 80.2%,transparent 80.5%)}
+.art-grid{opacity:.25}
+.preview-caption{position:absolute;left:24px;top:22px;z-index:4;display:flex;align-items:center;gap:8px;color:#b9c6bb;font-size:8px;font-weight:800;letter-spacing:1.25px}
+.phone-device{position:relative;z-index:2;width:224px;height:390px;padding:7px;border:2px solid #657269;border-radius:31px;background:linear-gradient(145deg,#455047,#151a16 40%,#66736a);box-shadow:0 30px 60px #0009,0 0 0 1px #c5d4c71c;transform:rotate(-5deg);transition:transform .35s}
+.hero-art:hover .phone-device{transform:rotate(-2deg) translateY(-5px)}
+.phone-device:before{content:"";position:absolute;top:13px;left:50%;width:58px;height:13px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:#080b09;z-index:5}
+.phone-side-button{position:absolute;right:-4px;top:92px;width:3px;height:46px;background:#849187;border-radius:0 3px 3px 0}
+.phone-screen{height:100%;overflow:hidden;position:relative;border-radius:24px;background:#101512;color:#f1f4f0;padding:19px 12px 10px}
+.phone-status{height:14px;display:flex;justify-content:space-between;align-items:center;font-size:7px;font-weight:800;padding:0 5px;color:#e1e9e2}
+.phone-status-icons{width:31px;height:12px;display:block}
+.phone-status-icons svg{width:100%;height:100%}
+.app-preview-head{display:flex;align-items:center;justify-content:space-between;margin:17px 3px 21px}
+.app-preview-head>div{display:flex;flex-direction:column;gap:4px}
+.preview-overline{font-size:6px;letter-spacing:1.2px;color:#8b9a8e;font-weight:800}
+.app-preview-head strong{font-size:15px;letter-spacing:.5px}
+.app-preview-head strong b{color:#a8d5ad}
+.preview-avatar{width:27px;height:27px;border:1px solid #405447;background:#1c2a20;border-radius:50%;display:grid;place-items:center;color:#a8d5ad}
+.preview-avatar svg{width:17px;height:17px}
+.preview-section-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 9px}
+.preview-section-head strong{font-size:11px}
+.preview-section-head span{font-size:6px;color:#a8d5ad;letter-spacing:.8px;font-weight:800}
+.preview-platforms{display:flex;gap:6px;margin-bottom:12px}
+.platform-chip{padding:5px 10px;border:1px solid #303c33;color:#a4b0a6;font-size:7px;font-weight:800;border-radius:4px}
+.platform-chip.active{background:#a8d5ad;color:#111811;border-color:#a8d5ad}
+.preview-game-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preview-game{height:106px;display:flex;flex-direction:column;justify-content:space-between;padding:9px;border:1px solid #3a493d;overflow:hidden;position:relative}
+.game-one{background:linear-gradient(145deg,#3a5140,#17221a 68%)}
+.game-two{background:linear-gradient(145deg,#4b4030,#1e1b17 70%)}
+.preview-game:after{content:"";position:absolute;width:78px;height:78px;border:1px solid #ffffff20;transform:rotate(45deg);right:-26px;top:12px}
+.game-art-mark{font-size:27px;font-weight:800;color:#e3eee4;opacity:.85;z-index:1}
+.game-title{font-size:5px;font-weight:800;letter-spacing:.65px;color:#d6e1d7;z-index:1}
+.preview-game-wide{display:flex;align-items:center;gap:9px;margin-top:10px;padding:8px;border:1px solid #303b33;background:#171e19}
+.wide-game-icon{width:28px;height:28px;display:grid;place-items:center;background:#27382b;color:#a8d5ad}
+.wide-game-icon svg{width:18px;height:18px}
+.preview-game-wide>span:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.preview-game-wide b{font-size:8px}
+.preview-game-wide small{font-size:6px;color:#8e9b90}
+.wide-arrow{width:13px;height:13px;margin-left:auto;color:#8e9b90}
+.preview-bottom-nav{position:absolute;bottom:0;left:0;right:0;height:43px;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #29332c;background:#121814}
+.preview-bottom-nav>span{display:flex;flex-direction:column;align-items:center;gap:2px;color:#738075}
+.preview-bottom-nav svg{width:14px;height:14px}
+.preview-bottom-nav small{font-size:5px;font-weight:800;letter-spacing:.5px}
+.preview-bottom-nav .nav-preview-active{color:#a8d5ad}
+.preview-float{position:absolute;z-index:4;display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid #526355;background:#111813eF;box-shadow:0 12px 28px #0007;color:#d5e1d6;font-size:7px;font-weight:800;letter-spacing:1px}
+.preview-float svg{width:14px;height:14px;color:#a8d5ad}
+.preview-float-top{right:20px;top:92px}
+.preview-float-bottom{left:18px;bottom:50px;align-items:flex-start;flex-direction:column;gap:3px}
+.preview-float-bottom strong{font-size:17px;color:#a8d5ad}
+.preview-float-bottom span{font-size:6px;color:#9eaaa0}
+.art-index{z-index:3}
+@media(max-width:900px){.hero-art{min-height:400px}.phone-device{transform:rotate(-4deg) scale(.92)}}
+@media(max-width:680px){.hero-art{min-height:310px;height:310px}.phone-device{transform:rotate(-4deg) scale(.76)}.hero-art:hover .phone-device{transform:rotate(-2deg) scale(.76) translateY(-3px)}.preview-caption{left:15px;top:14px;font-size:7px}.preview-float-top{right:10px;top:65px}.preview-float-bottom{left:10px;bottom:24px}.art-index{right:13px;top:14px}}
+@media(max-width:380px){.phone-device{transform:rotate(-4deg) scale(.68)}.hero-art:hover .phone-device{transform:rotate(-2deg) scale(.68) translateY(-3px)}.hero-art{min-height:285px;height:285px}}
+[dir=rtl] .preview-caption{left:auto;right:24px}
+[dir=rtl] .preview-float-top{right:auto;left:20px}
+[dir=rtl] .preview-float-bottom{left:auto;right:18px}
+[dir=rtl] .wide-arrow{margin-left:0;margin-right:auto;transform:rotate(180deg)}
+@media(max-width:680px){[dir=rtl] .preview-caption{right:15px}[dir=rtl] .preview-float-top{left:10px}[dir=rtl] .preview-float-bottom{right:10px}}
