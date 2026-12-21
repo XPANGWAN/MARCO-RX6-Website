@@ -350,3 +350,57 @@ body{background:#090c0a}
  .apk-icon{width:44px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){.phone-device,.download-card{transition:none}}
+
+
+/* Minimal, spacious phone showcase — remove visual clutter */
+.hero-art{
+ min-height:470px;height:470px;
+ display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 55%,#1d2a20 0%,#121a15 48%,#0c110e 82%);
+ border:1px solid #2c3b30;
+ box-shadow:inset 0 1px #ffffff08,0 22px 60px #0006;
+}
+.hero-art:before{display:none}
+.hero-art:after{background:linear-gradient(145deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%)}
+.preview-caption{
+ top:20px;left:22px;
+ padding:0;
+ font-size:8px;letter-spacing:1px;
+ color:#9eafa1;opacity:.85;
+}
+.phone-device{
+ width:232px;height:414px;
+ transform:none!important;
+ border-radius:32px;
+ box-shadow:0 22px 52px #0009,0 0 0 4px #0b100d,0 0 0 5px #71807555;
+}
+.hero-art:hover .phone-device{transform:translateY(-3px)!important}
+.phone-side-button{display:none}
+.preview-float,.art-index{display:none!important}
+.phone-screen{padding:21px 13px 10px}
+.app-preview-head{margin:19px 3px 25px}
+.preview-section-head{margin-bottom:12px}
+.preview-platforms{margin-bottom:15px}
+.preview-game-grid{gap:10px}
+.preview-game{height:116px}
+.preview-game-wide{margin-top:12px}
+.preview-bottom-nav{height:48px}
+[dir=rtl] .preview-caption{left:auto;right:22px}
+[dir=rtl] .phone-screen{direction:rtl}
+@media(max-width:900px){
+ .hero-art{min-height:440px;height:440px}
+ .phone-device{transform:scale(.94)!important}
+ .hero-art:hover .phone-device{transform:scale(.94) translateY(-2px)!important}
+}
+@media(max-width:680px){
+ .hero-art{min-height:350px;height:350px;max-width:480px}
+ .preview-caption{top:15px;left:16px;font-size:7px}
+ .phone-device{transform:scale(.78)!important}
+ .hero-art:hover .phone-device{transform:scale(.78) translateY(-2px)!important}
+ [dir=rtl] .preview-caption{right:16px}
+}
+@media(max-width:390px){
+ .hero-art{min-height:320px;height:320px}
+ .phone-device{transform:scale(.70)!important}
+ .hero-art:hover .phone-device{transform:scale(.70) translateY(-2px)!important}
+}
