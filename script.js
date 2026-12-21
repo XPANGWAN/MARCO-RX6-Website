@@ -21,7 +21,7 @@
     }
   };
   const root=document.documentElement;
-  function setLanguage(requested) {
+  function setLanguage(requested, refreshDownloads=true) {
     const lang=Object.prototype.hasOwnProperty.call(translations,requested)?requested:"en";
     const t=translations[lang];
     root.lang=lang;
@@ -50,7 +50,7 @@
       btn.setAttribute("aria-pressed",String(active));
     });
     try{localStorage.setItem("marco-rx6-language",lang)}catch(error){}
-    if(typeof loadDownloads==="function")loadDownloads();
+    if(refreshDownloads && typeof loadDownloads==="function")loadDownloads();
   }
   document.addEventListener("click",event=>{
     const languageButton=event.target.closest("[data-language]");
@@ -72,7 +72,7 @@
   });
   let initial="en";
   try{initial=localStorage.getItem("marco-rx6-language")||"en"}catch(error){}
-  setLanguage(initial);
+  setLanguage(initial,false);
 
   // Load the latest stable release. If the Pages API is unavailable, fall back
   // to GitHub's public releases API so the download section never stays stale.
