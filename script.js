@@ -3,7 +3,7 @@
   const translations = {
     en: {
       title:"MARCO RX6 — Official Download", description:"Download the official MARCO RX6 Android app. Choose the APK version that fits your device and get the latest release.",
-      navLabel:"Main navigation",languageLabel:"Language",navExperience:"Home",navFeatures:"Features",navCommunity:"Community",navGetApp:"Download",navHome:"Home",navDownload:"Download",latestLabel:"LATEST RELEASE",recommendedLabel:"RECOMMENDED",officialFiles:"OFFICIAL RELEASE FILES",updatesKicker:"ALWAYS MOVING FORWARD",updatesTitle:"Stay up to date.",updatesText:"New improvements and fixes arrive with every release.",
+      navLabel:"Main navigation",languageLabel:"Language",skipContent:"Skip to content",navExperience:"Home",navFeatures:"Features",navCommunity:"Community",navGetApp:"Download",navHome:"Home",navDownload:"Download",latestLabel:"LATEST RELEASE",recommendedLabel:"RECOMMENDED",officialFiles:"OFFICIAL RELEASE FILES",updatesKicker:"ALWAYS MOVING FORWARD",updatesTitle:"Stay up to date.",updatesText:"New improvements and fixes arrive with every release.",
       eyebrow:"THE OFFICIAL MARCO RX6 APP",heroTitle:"YOUR GAME WORLD.<br><span>ONE APP.</span>",heroDescription:"Your PlayStation collection, organised in one place. Get the official Android app below.",heroButton:"DOWNLOAD MARCO RX6",discoverButton:"DISCOVER MORE",officialLabel:"OFFICIAL MARCO RX6 DOWNLOAD",wolfCaption:"MARCO RX6 ANDROID APP",scrollCue:"SCROLL TO DOWNLOAD",
       experienceKicker:"01 / THE EXPERIENCE",experienceTitle:"YOUR GAMES.<br><span>YOUR SPACE.</span>",experienceText:"One place to organise your games, manage downloads and make the experience your own.",experienceSubtext:"Simple. Personal. Made for gamers.",
       featuresKicker:"02 / WHAT DEFINES US",featuresTitle:"EVERYTHING YOU<br><span>NEED.</span>",featuresIntro:"A focused gaming experience, without the clutter.",detailsKicker:"03 / INSIDE THE APP",detailsTitle:"MORE THAN A<br><span>GAME LIST.</span>",detailsIntro:"Everything you need to keep your gaming collection organised and your experience connected.",detailLibraryTitle:"A HOME FOR YOUR GAMES",detailLibraryText:"Keep your collection together, browse your library and make it easier to find what you want to play.",detailCoversTitle:"COVERS & CONTENT",detailCoversText:"Give your library a personal look with game artwork and organised details.",detailConnectTitle:"CONNECTED WORKFLOW",detailConnectText:"Use Google Drive and Blogger features to support your content and publishing workflow.",detailControlTitle:"YOUR SETTINGS, YOUR WAY",detailControlText:"Personalise the app experience and choose the options that suit your device and preferences.",featureLibraryTitle:"YOUR LIBRARY",featureLibraryText:"Organise your collection in one place.",featureDownloadsTitle:"SMART DOWNLOADS",featureDownloadsText:"Manage downloads with clear progress and status.",featurePersonalTitle:"BUILT AROUND YOU",featurePersonalText:"Make the interface feel like yours.",
@@ -12,7 +12,7 @@
     },
     ar: {
       title:"MARCO RX6 — التحميل الرسمي",description:"حمّل تطبيق MARCO RX6 الرسمي لنظام Android. اختر نسخة APK المناسبة لجهازك واحصل على أحدث إصدار.",
-      navLabel:"القائمة الرئيسية",languageLabel:"اللغة",navExperience:"الرئيسية",navFeatures:"المميزات",navCommunity:"المجتمع",navGetApp:"تحميل التطبيق",navHome:"الرئيسية",navDownload:"تحميل",latestLabel:"أحدث إصدار",recommendedLabel:"موصى به",officialFiles:"ملفات الإصدار الرسمية",updatesKicker:"تحديثات مستمرة",updatesTitle:"ابقَ على اطلاع.",updatesText:"تحسينات وإصلاحات جديدة مع كل إصدار.",
+      navLabel:"القائمة الرئيسية",languageLabel:"اللغة",skipContent:"انتقل إلى المحتوى",navExperience:"الرئيسية",navFeatures:"المميزات",navCommunity:"المجتمع",navGetApp:"تحميل التطبيق",navHome:"الرئيسية",navDownload:"تحميل",latestLabel:"أحدث إصدار",recommendedLabel:"موصى به",officialFiles:"ملفات الإصدار الرسمية",updatesKicker:"تحديثات مستمرة",updatesTitle:"ابقَ على اطلاع.",updatesText:"تحسينات وإصلاحات جديدة مع كل إصدار.",
       eyebrow:"التطبيق الرسمي لـ MARCO RX6",heroTitle:"عالم ألعابك.<br><span>في تطبيق واحد.</span>",heroDescription:"مكتبة ألعاب PlayStation الخاصة بك، منظمة في مكان واحد. حمّل التطبيق الرسمي لنظام Android.",heroButton:"تحميل MARCO RX6",discoverButton:"اكتشف المزيد",officialLabel:"التحميل الرسمي لـ MARCO RX6",wolfCaption:"تطبيق MARCO RX6 لنظام Android",scrollCue:"انتقل إلى التحميل",
       experienceKicker:"01 / التجربة",experienceTitle:"ألعابك.<br><span>مساحتك الخاصة.</span>",experienceText:"مكان واحد لتنظيم ألعابك وإدارة التنزيلات وتخصيص تجربتك كما تحب.",experienceSubtext:"بسيط. شخصي. صُنع للاعبين.",
       featuresKicker:"02 / ما يميزنا",featuresTitle:"كل ما<br><span>تحتاج إليه.</span>",featuresIntro:"تجربة ألعاب مركّزة، بعيداً عن الفوضى.",detailsKicker:"03 / داخل التطبيق",detailsTitle:"أكثر من مجرد<br><span>قائمة ألعاب.</span>",detailsIntro:"كل ما تحتاجه لتنظيم مكتبة ألعابك والحفاظ على تجربة مترابطة.",detailLibraryTitle:"مساحة لألعابك",detailLibraryText:"اجمع ألعابك في مكان واحد، وتصفح مكتبتك واعثر بسهولة على ما تريد تشغيله.",detailCoversTitle:"الأغلفة والمحتوى",detailCoversText:"امنح مكتبتك طابعاً شخصياً باستخدام صور الألعاب وتفاصيلها المنظمة.",detailConnectTitle:"أدوات متصلة",detailConnectText:"استفد من ميزات Google Drive وBlogger لدعم المحتوى وسير عمل النشر.",detailControlTitle:"إعداداتك بطريقتك",detailControlText:"خصص تجربة التطبيق واختر الخيارات المناسبة لجهازك وتفضيلاتك.",featureLibraryTitle:"مكتبتك",featureLibraryText:"نظّم مجموعتك في مكان واحد.",featureDownloadsTitle:"تنزيلات ذكية",featureDownloadsText:"تابع التنزيلات مع عرض واضح للتقدم والحالة.",featurePersonalTitle:"مصمم لك",featurePersonalText:"اجعل الواجهة تعكس أسلوبك.",
@@ -53,6 +53,10 @@
     if(refreshDownloads && typeof loadDownloads==="function")loadDownloads();
   }
   document.addEventListener("click",event=>{
+    if(event.target.closest('.download-link[aria-disabled="true"]')){
+      event.preventDefault();
+      return;
+    }
     const languageButton=event.target.closest("[data-language]");
     if(languageButton){event.preventDefault();setLanguage(languageButton.dataset.language);return}
     const menuButton=event.target.closest(".menu-toggle");
@@ -76,8 +80,17 @@
 
   // Load the latest stable release. If the Pages API is unavailable, fall back
   // to GitHub's public releases API so the download section never stays stale.
+  let downloadLoading=false;
+  let lastDownloadRefresh=Date.now();
   async function loadDownloads(){
+    if(downloadLoading)return;
+    downloadLoading=true;
+    lastDownloadRefresh=Date.now();
     const cards=[...document.querySelectorAll(".download-card")];
+    cards.forEach(card=>card.setAttribute("aria-busy","true"));
+    const grid=document.getElementById("download-options");
+    if(grid)grid.setAttribute("aria-busy","true");
+    try{
     const meta=document.getElementById("release-meta");
     const releaseLink=document.getElementById("release-page-link");
     const lang=root.lang==="ar"?"ar":"en";
@@ -168,8 +181,13 @@
         }
       }
     });
+    }finally{
+      downloadLoading=false;
+      cards.forEach(card=>card.removeAttribute("aria-busy"));
+      if(grid)grid.setAttribute("aria-busy","false");
+    }
   }
-    function formatBytes(bytes){
+  function formatBytes(bytes){
     if(!Number.isFinite(bytes)||bytes<=0)return "—";
     const units=["B","KB","MB","GB"];
     const index=Math.min(Math.floor(Math.log(bytes)/Math.log(1024)),units.length-1);
@@ -179,7 +197,6 @@
 
   // Keep the public download cards synchronized with newly published stable releases.
   // The API reads GitHub Releases directly, so the site does not need a rebuild per APK release.
-  let lastDownloadRefresh=0;
   function refreshDownloadsIfDue(){
     const now=Date.now();
     if(now-lastDownloadRefresh<15000)return;
