@@ -26,3 +26,21 @@ a{color:inherit}.site-header{height:82px;padding:0 max(6%,calc((100% - 1240px)/2
   .download-card{border-radius:2px}
   .download-card-bottom{gap:11px}
 }
+
+
+/* Download reliability and mobile touch polish */
+.download-card[aria-busy="true"] .download-link{opacity:.62;cursor:progress}
+.download-card:focus-within{border-color:rgba(220,230,242,.58)}
+.download-link:active,.button:active{transform:translateY(1px)}
+button{-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:rgba(220,230,242,.12)}
+@media(max-width:700px){
+  .language-button{min-height:38px;min-width:38px}
+  .download-card{padding:21px}
+  .download-card-bottom{gap:12px}
+  .download-link{min-height:48px}
+  .download-help{font-size:10px}
+}
+@media(min-width:701px){
+  .download-card{min-height:350px}
+}
