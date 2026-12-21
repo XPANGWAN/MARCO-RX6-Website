@@ -92,3 +92,24 @@ a{-webkit-tap-highlight-color:rgba(220,230,242,.12)}
 @media(prefers-reduced-motion:reduce){
   .phone,.visual-halo{animation:none!important}
 }
+
+
+/* Unified technical SVG icon language */
+.phone-bottom svg,.apk-icon svg,.update-icon svg,.download-secure svg,.game-tile svg{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.35;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  vector-effect:non-scaling-stroke;
+}
+.phone-bottom svg{width:15px;height:15px;opacity:.88}
+.apk-icon svg{width:26px;height:26px}
+.update-icon svg{width:26px;height:26px}
+.download-secure svg{width:16px;height:16px}
+.game-tile b svg{width:19px;height:19px}
+.phone-bottom span{display:grid;place-items:center;width:28px;height:25px;border-top:1px solid transparent;transition:border-color .2s,color .2s}
+.phone-bottom span:hover{color:#fff;border-top-color:rgba(220,230,242,.65)}
+.apk-icon{color:#dce5ef}
+.apk-icon svg,.update-icon svg{filter:drop-shadow(0 0 5px rgba(205,220,238,.12))}
+@media(prefers-reduced-motion:reduce){.phone-bottom span{transition:none}}
