@@ -95,8 +95,8 @@
     const releaseLink=document.getElementById("release-page-link");
     const lang=root.lang==="ar"?"ar":"en";
     const messages=lang==="ar"
-      ?{loading:"جارٍ التحقق من أحدث إصدار…",error:"تعذر تحميل معلومات الإصدار حالياً.",size:"حجم الملف",version:"أحدث إصدار"}
-      :{loading:"Checking the latest release…",error:"Release information is temporarily unavailable.",size:"File size",version:"Latest release"};
+      ?{loading:"جارٍ التحقق من أحدث إصدار…",error:"تعذر تحميل معلومات الإصدار حالياً.",size:"حجم الملف",version:"أحدث إصدار",published:"تاريخ الإصدار"}
+      :{loading:"Checking the latest release…",error:"Release information is temporarily unavailable.",size:"File size",version:"Latest release",published:"Released"};
     if(meta)meta.textContent=messages.loading;
 
     let release=null;
@@ -121,6 +121,7 @@
         if(!data||data.draft||data.prerelease||!data.tag_name||!Array.isArray(data.assets))throw new Error("No stable release");
         release={
           versionName:String(data.tag_name).replace(/^[vV]/,""),
+          published_at:data.published_at||data.created_at||null,
           html_url:data.html_url,
           assets:data.assets.map(asset=>({
             name:asset.name,
@@ -154,6 +155,18 @@
     ];
     if(meta)meta.textContent=messages.version+" · "+release.versionName;
     if(releaseLink&&release.html_url)releaseLink.href=release.html_url;
+    const releaseDate=document.getElementById("release-date");
+    const dateValue=release.published_at||release.publishedAt||release.releaseDate||release.created_at||null;
+    if(releaseDate){
+      if(dateValue){
+        const parsedDate=new Date(dateValue);
+        if(!Number.isNaN(parsedDate.getTime())){
+          const locale=lang==="ar"?"ar":"en";
+          releaseDate.textContent=messages.published+" · "+new Intl.DateTimeFormat(locale,{year:"numeric",month:"short",day:"numeric"}).format(parsedDate);
+          releaseDate.hidden=false;
+        }else releaseDate.hidden=true;
+      }else releaseDate.hidden=true;
+    }
 
     variants.forEach(variant=>{
       const asset=release.assets.find(item=>item.name===variant.file&&(item.state===undefined||item.state==="uploaded"));

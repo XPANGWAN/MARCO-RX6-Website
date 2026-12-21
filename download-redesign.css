@@ -458,3 +458,83 @@ body{background:#090c0a}
  .download-card-bottom{grid-template-columns:1fr;gap:9px}
  .button-download{min-height:42px}
 }
+
+
+/* Final polish: clearer hierarchy, release metadata and compact navigation */
+:root{--accent:#a8d5ad;--accent-strong:#c3e7c7;--line:#2b3830}
+.site-header{box-shadow:0 8px 28px #0002}
+.brand{gap:12px}
+.brand-symbol{width:38px;height:38px}
+.main-nav a[aria-current="location"]{color:var(--accent)}
+.main-nav .nav-cta{background:#18241b}
+.hero{padding-top:82px}
+.hero-inner{min-height:430px}
+.hero-copy{max-width:610px}
+.eyebrow{letter-spacing:1.55px}
+.hero h1{max-width:640px;text-wrap:balance}
+.hero-description{font-size:14px;max-width:470px}
+.hero-actions .button-primary{min-width:205px}
+.hero-meta{padding-top:3px}
+.hero-art{border-radius:10px}
+.download{padding-top:82px}
+.download-heading-row{align-items:flex-end}
+.download-intro-text{max-width:460px;line-height:1.8}
+.release-panel{display:flex;align-items:center;gap:15px;padding:18px 20px;border:1px solid #35473a;border-radius:9px;background:linear-gradient(110deg,#18241b,#111713 75%);box-shadow:0 12px 30px #0002}
+.release-icon{width:40px;height:40px;flex:0 0 40px;border:1px solid #526c57;border-radius:9px;background:#223329;color:var(--accent);display:grid;place-items:center}
+.release-icon svg{width:20px;height:20px}
+.release-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.release-label{font-size:8px;letter-spacing:1.5px;color:#9aaa9d;font-weight:800}
+.release-copy strong{font-size:14px;line-height:1.4;color:#f1f5f0}
+.release-date{font-size:10px;color:#a0ada2}
+.release-panel>a{margin-left:auto;width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border:1px solid #3b4b3f;border-radius:7px;color:#b8d9bd}
+.release-panel>a svg{width:17px;height:17px}
+.download-card{overflow:hidden}
+.download-card:focus-within{border-color:#7b9b80;box-shadow:0 0 0 2px #a8d5ad22}
+.download-size{font-variant-numeric:tabular-nums}
+.download-foot{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.download-help{margin:0;line-height:1.7}
+.download-secure{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#91a095;font-size:8px;font-weight:800;letter-spacing:1px}
+.site-footer{max-width:var(--max);margin:0 auto;padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #263129;color:#89968c}
+.footer-wordmark{color:#eef2ed;text-decoration:none}
+.footer-copyright{font-size:9px;letter-spacing:.65px;text-align:center}
+.back-top{font-size:9px;font-weight:800;letter-spacing:1px;color:#b8c7ba;text-decoration:none}
+.back-top:hover{color:var(--accent)}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(max-width:680px){
+ .hero{padding-top:48px}
+ .hero-inner{gap:25px}
+ .hero-copy{padding-bottom:0}
+ .hero h1{letter-spacing:-2.2px}
+ .hero-actions{gap:14px}
+ .hero-actions .button-primary{min-width:0}
+ .download{padding-top:58px}
+ .download-heading-row{gap:10px}
+ .release-panel{gap:11px;padding:13px}
+ .release-icon{width:36px;height:36px;flex-basis:36px}
+ .release-copy strong{font-size:12px}
+ .release-date{font-size:9px}
+ .download-foot{align-items:flex-start;flex-direction:column}
+ .site-footer{padding:22px 19px;display:grid;grid-template-columns:1fr auto;gap:12px}
+ .footer-wordmark{grid-column:1}
+ .back-top{grid-column:2;grid-row:1}
+ .footer-copyright{grid-column:1/-1;text-align:left;order:initial;width:auto}
+ [dir=rtl] .footer-copyright{text-align:right}
+}
+@media(max-width:520px){
+ .site-header{gap:10px}
+ .main-nav.open{box-shadow:0 15px 24px #0005}
+ .language-button{padding:7px 9px}
+ .hero-description{font-size:12px;line-height:1.85}
+ .hero-meta{font-size:7px}
+ .release-history{font-size:10px}
+ .download-secure{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+ .download-card:hover,.hero-art:hover .phone-device{transform:none!important}
+}
+[dir=rtl] .release-panel>a{margin-left:0;margin-right:auto}
+[dir=rtl] .release-copy{text-align:right}
+[dir=rtl] .download-foot{direction:rtl}
+[dir=rtl] .site-footer{direction:rtl}
+[dir=rtl] .footer-copyright{text-align:center}
+@media(max-width:680px){[dir=rtl] .footer-copyright{text-align:right}}
