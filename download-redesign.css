@@ -239,3 +239,114 @@ a{color:inherit}
 [dir=rtl] .preview-float-bottom{left:auto;right:18px}
 [dir=rtl] .wide-arrow{margin-left:0;margin-right:auto;transform:rotate(180deg)}
 @media(max-width:680px){[dir=rtl] .preview-caption{right:15px}[dir=rtl] .preview-float-top{left:10px}[dir=rtl] .preview-float-bottom{right:10px}}
+
+
+/* Refined download experience and realistic app-preview presentation */
+:root{--max:1180px;--accent:#b7dfbd;--accent2:#d8f0db}
+body{background:#090c0a}
+.site-header{border-bottom-color:#253029}
+.hero{padding-top:76px}
+.hero-inner{min-height:480px;gap:54px}
+.hero-copy{max-width:620px}
+.hero h1{max-width:650px}
+.hero-art{min-height:468px;height:468px;border-radius:9px;background:radial-gradient(ellipse at 50% 46%,#2b4030 0%,#17231a 43%,#0d120f 82%);border:1px solid #405446;box-shadow:0 28px 90px #0009,inset 0 1px #ffffff0b}
+.hero-art:before{width:360px;height:360px;border-color:#b7dfbd24;box-shadow:0 0 0 36px #b7dfbd0a,0 0 0 72px #b7dfbd06}
+.preview-caption{font-size:9px;letter-spacing:1.1px;color:#d4e0d5}
+.phone-device{width:238px;height:414px;padding:7px;border-radius:34px;border:2px solid #77877b;background:linear-gradient(145deg,#5d6b60,#171d19 42%,#89978b);box-shadow:0 36px 70px #000b,0 0 0 5px #0a100c,0 0 0 6px #82928645;transform:rotate(-3deg)}
+.phone-screen{border-radius:27px;padding:21px 13px 10px;background:linear-gradient(180deg,#121a15,#0d130f 72%);box-shadow:inset 0 0 0 1px #ffffff0a}
+.phone-device:before{top:12px;width:66px;height:14px;background:#070a08}
+.phone-side-button{right:-5px;top:104px;height:52px}
+.app-preview-head{margin:17px 3px 22px}
+.preview-overline{font-size:7px}
+.app-preview-head strong{font-size:16px}
+.preview-section-head{margin-bottom:11px}
+.preview-section-head strong{font-size:12px}
+.preview-platforms{gap:7px;margin-bottom:13px}
+.platform-chip{min-width:42px;padding:6px 9px;border-radius:5px;text-align:center;font-size:7px;font-weight:800;border:1px solid #34443a;background:#18221b;color:#aab9ad}
+.platform-chip.active{background:#294331;border-color:#75977b;color:#d5eed8}
+.preview-game{height:112px;padding:10px;border-radius:5px;background:linear-gradient(145deg,#304a36,#17251b 65%,#111813)}
+.preview-game.game-two{background:linear-gradient(145deg,#34404a,#1c272e 60%,#111619);border-color:#45545d}
+.preview-game:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 28%,#ffffff0b 28.5%,transparent 29%),radial-gradient(circle at 75% 25%,#d9f2dc18,transparent 38%)}
+.preview-game.game-two:before{background:radial-gradient(circle at 70% 30%,#c5e0ff20,transparent 42%),linear-gradient(150deg,transparent 48%,#ffffff0b 48.5%,transparent 49%)}
+.game-art-mark{position:relative;z-index:1;font-size:25px;font-weight:800;letter-spacing:-1.5px;color:#d9ebdc}
+.game-title{position:relative;z-index:1;font-size:6px;letter-spacing:.45px;font-weight:800;color:#dce8dd}
+.preview-game-wide{border-radius:5px;padding:9px;background:#18221b;border-color:#35463a}
+.wide-game-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:5px;background:#293d2e;color:#b7dfbd}
+.wide-game-icon svg{width:17px;height:17px}
+.preview-game-wide b{font-size:9px}
+.preview-game-wide small{font-size:7px}
+.preview-bottom-nav{height:47px;background:#111913;border-color:#2b382e}
+.preview-bottom-nav svg{width:15px;height:15px}
+.preview-bottom-nav small{font-size:6px;letter-spacing:0}
+.preview-float{border-radius:5px;padding:10px 12px;letter-spacing:.7px;box-shadow:0 14px 34px #0009}
+.preview-float-bottom strong{font-size:20px}
+.download{padding-top:94px}
+.download-heading-row{margin-bottom:4px}
+.release-panel{border-radius:7px;padding:19px 22px}
+.download-grid{gap:16px}
+.download-card{border-radius:7px;min-height:318px;padding:23px;background:linear-gradient(155deg,#171e19,#0f1411 78%);box-shadow:0 12px 32px #0002}
+.download-card-featured{background:linear-gradient(155deg,#1c2b20,#101612 78%);box-shadow:0 15px 38px #0004}
+.apk-icon{border-radius:7px;width:55px;height:55px;background:linear-gradient(145deg,#23362a,#17221a);border-color:#4b6650}
+.card-content h3{font-size:22px}
+.card-content p{font-size:12px;line-height:1.85}
+.button-download{border-radius:5px;min-height:46px}
+.download-size{font-variant-numeric:tabular-nums}
+.site-footer{padding-top:27px;padding-bottom:32px}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+[dir=rtl] .hero h1,[dir=rtl] .download h2{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:700;line-height:1.32;letter-spacing:0}
+[dir=rtl] .hero-description,[dir=rtl] .download-intro-text,[dir=rtl] .card-content p,[dir=rtl] .download-help{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:13px;line-height:2}
+[dir=rtl] .eyebrow,[dir=rtl] .section-kicker,[dir=rtl] .recommended-tag,[dir=rtl] .architecture-tag,[dir=rtl] .apk-platform-label,[dir=rtl] .download-secure{letter-spacing:0}
+[dir=rtl] .hero-art{direction:rtl}
+[dir=rtl] .phone-screen{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:right}
+[dir=rtl] .phone-status{direction:ltr}
+[dir=rtl] .app-preview-head,[dir=rtl] .preview-section-head,[dir=rtl] .preview-game-wide{direction:rtl}
+[dir=rtl] .preview-overline{letter-spacing:0}
+[dir=rtl] .preview-section-head span{letter-spacing:0}
+[dir=rtl] .preview-game{align-items:flex-start;text-align:right}
+[dir=rtl] .game-title{letter-spacing:0;font-size:7px}
+[dir=rtl] .preview-bottom-nav{direction:rtl}
+[dir=rtl] .preview-bottom-nav small{letter-spacing:0}
+[dir=rtl] .preview-float{letter-spacing:0}
+[dir=rtl] .preview-caption{letter-spacing:0}
+[dir=rtl] .art-index{right:auto;left:28px;direction:ltr}
+[dir=rtl] .download-card:before{left:auto;right:0}
+[dir=rtl] .download-card{text-align:right}
+[dir=rtl] .download-card-bottom .button{direction:rtl}
+[dir=rtl] .download-size{direction:rtl}
+@media(max-width:900px){
+ .hero-inner{gap:30px}
+ .hero-art{min-height:420px;height:420px}
+ .phone-device{transform:rotate(-3deg) scale(.94)}
+ .download-card{min-height:305px}
+}
+@media(max-width:680px){
+ .hero{padding-top:48px}
+ .hero-inner{gap:28px}
+ .hero-art{height:326px;min-height:326px;border-radius:7px}
+ .phone-device{transform:rotate(-2deg) scale(.76)}
+ .hero-art:hover .phone-device{transform:rotate(0) scale(.76) translateY(-3px)}
+ .preview-float-top{top:67px}
+ .preview-float-bottom{bottom:24px}
+ .download{padding-top:64px}
+ .download-heading-row{align-items:flex-start;flex-direction:column}
+ .release-history{margin-top:5px}
+ .release-panel{padding:14px}
+ .download-card{border-radius:6px;grid-template-columns:56px minmax(0,1fr);padding:16px}
+ .apk-icon{margin-top:14px}
+ .card-content h3{font-size:19px}
+ .card-content p{font-size:11px}
+ .download-card-bottom{align-items:stretch}
+ .download-size{font-size:9px}
+ .download-foot{align-items:flex-start;flex-direction:column}
+ .site-footer{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .hero-art{height:294px;min-height:294px}
+ .phone-device{transform:rotate(-2deg) scale(.68)}
+ .hero-art:hover .phone-device{transform:rotate(0) scale(.68) translateY(-2px)}
+ .preview-float{padding:7px 8px;font-size:6px}
+ .preview-float-bottom{bottom:17px}
+ .download-card{grid-template-columns:48px minmax(0,1fr);gap:10px}
+ .apk-icon{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){.phone-device,.download-card{transition:none}}
