@@ -112,7 +112,7 @@
     if(!release){
       source="github";
       try{
-        const response=await fetch("https://api.github.com/repos/XPANGWAN/Marco-RX6/releases/latest",{
+        const response=await fetch("https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases/latest",{
           cache:"no-store",
           headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
         });
@@ -137,7 +137,7 @@
           const link=card.querySelector(".download-link");
           if(size)size.textContent=lang==="ar"?"تعذر جلب بيانات الملف":"Unable to load file details";
           if(link){
-            link.href="https://github.com/XPANGWAN/Marco-RX6/releases/latest";
+            link.href="https://github.com/XPANGWAN/MARCO-RX6-RELEASES/releases/latest";
             link.classList.remove("is-disabled");
             link.removeAttribute("aria-disabled");
             const label=link.querySelector("span");
