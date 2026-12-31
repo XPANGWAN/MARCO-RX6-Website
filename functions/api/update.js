@@ -1,4 +1,5 @@
 const RELEASES_APIS = [
+  "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases/latest",
   "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20",
   "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20"
 ];
@@ -25,13 +26,12 @@ async function fetchLatestStableRelease() {
         lastError = "GitHub release lookup failed: " + response.status;
         continue;
       }
-      const releases = await response.json();
-      if (!Array.isArray(releases)) {
-        lastError = "Invalid GitHub releases response";
-        continue;
-      }
-      const release = releases.find(item => !item.draft && !item.prerelease && item.tag_name);
-      if (release) return release;
+      const payload = await response.json();
+      const release = Array.isArray(payload)
+        ? payload.find(item => !item.draft && !item.prerelease && item.tag_name)
+        : payload;
+      if (release && !release.draft && !release.prerelease && release.tag_name) return release;
+      lastError = "No stable GitHub release was returned";
     } catch (error) {
       lastError = error instanceof Error ? error.message : "Unknown release lookup error";
     }
