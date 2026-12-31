@@ -1,0 +1,28 @@
+name: Validate MARCO RX6 release API
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "functions/api/update.js"
+      - "functions/download/[variant].js"
+      - ".github/workflows/validate-release-api.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate update metadata endpoint
+        run: node --check functions/api/update.js
+      - name: Validate APK download redirect endpoint
+        run: node --check 'functions/download/[variant].js'
