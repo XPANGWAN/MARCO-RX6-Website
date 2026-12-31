@@ -1,4 +1,4 @@
-const RELEASES_API = "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20";
+const RELEASES_API = "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20";
 const DOWNLOAD_PAGE = "https://marcorx6app.dpdns.org/#download";
 const VARIANTS = {
   universal: "app-universal-release.apk",
