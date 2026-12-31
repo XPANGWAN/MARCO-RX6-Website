@@ -1,4 +1,7 @@
-const RELEASES_API = "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20";
+const RELEASES_APIS = [
+  "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20",
+  "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20"
+];
 const DOWNLOAD_PAGE = "https://marcorx6app.dpdns.org/#download";
 const VARIANTS = {
   universal: "app-universal-release.apk",
@@ -7,20 +10,33 @@ const VARIANTS = {
 };
 
 async function fetchLatestStableRelease() {
-  const response = await fetch(RELEASES_API, {
-    cache: "no-store",
-    headers: {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "MARCO-RX6-Website"
+  let lastError = "No stable release is available";
+  for (const apiUrl of RELEASES_APIS) {
+    try {
+      const response = await fetch(apiUrl, {
+        cache: "no-store",
+        headers: {
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "MARCO-RX6-Website"
+        }
+      });
+      if (!response.ok) {
+        lastError = "GitHub release lookup failed: " + response.status;
+        continue;
+      }
+      const releases = await response.json();
+      if (!Array.isArray(releases)) {
+        lastError = "Invalid GitHub releases response";
+        continue;
+      }
+      const release = releases.find(item => !item.draft && !item.prerelease && item.tag_name);
+      if (release) return release;
+    } catch (error) {
+      lastError = error instanceof Error ? error.message : "Unknown release lookup error";
     }
-  });
-  if (!response.ok) throw new Error("GitHub release lookup failed: " + response.status);
-  const releases = await response.json();
-  if (!Array.isArray(releases)) throw new Error("Invalid GitHub releases response");
-  const release = releases.find(item => !item.draft && !item.prerelease && item.tag_name);
-  if (!release) throw new Error("No stable release is available");
-  return release;
+  }
+  throw new Error(lastError);
 }
 
 function noCacheHeaders() {
