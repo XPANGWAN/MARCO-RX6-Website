@@ -1,7 +1,6 @@
 const RELEASES_APIS = [
   "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases/latest",
-  "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20",
-  "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20"
+  "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20"
 ];
 const DOWNLOAD_PAGE = "https://marcorx6app.dpdns.org/#download";
 const VARIANTS = {
@@ -10,7 +9,7 @@ const VARIANTS = {
   arm32: "app-armeabi-v7a-release.apk"
 };
 
-async function fetchLatestStableRelease() {
+async function fetchLatestStableRelease(env = {}) {
   let lastError = "No stable release is available";
   for (const apiUrl of RELEASES_APIS) {
     try {
@@ -19,7 +18,8 @@ async function fetchLatestStableRelease() {
         headers: {
           Accept: "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
-          "User-Agent": "MARCO-RX6-Website"
+          "User-Agent": "MARCO-RX6-Website",
+          ...(env.MARCO_RELEASES_TOKEN ? { Authorization: `Bearer ${env.MARCO_RELEASES_TOKEN}` } : {})
         }
       });
       if (!response.ok) {
@@ -48,9 +48,9 @@ function noCacheHeaders() {
   };
 }
 
-export async function onRequest() {
+export async function onRequest({ env }) {
   try {
-    const release = await fetchLatestStableRelease();
+    const release = await fetchLatestStableRelease(env);
     const versionName = String(release.tag_name).replace(/^[vV]/, "");
     const notes = String(release.body || "");
     const codeMatch = notes.match(/(?:version\s*code|رمز\s*الإصدار)\D{0,40}(\d+)/i);
