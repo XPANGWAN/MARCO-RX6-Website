@@ -3,7 +3,7 @@ const FILES = {
   arm64: "app-arm64-v8a-release.apk",
   arm32: "app-armeabi-v7a-release.apk"
 };
-const RELEASES_API = "https://api.github.com/repos/XPANGWAN/Marco-RX6/releases?per_page=20";
+const RELEASES_API = "https://api.github.com/repos/XPANGWAN/MARCO-RX6-RELEASES/releases?per_page=20";
 
 function errorResponse(message, status) {
   return new Response(message, {
