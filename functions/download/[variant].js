@@ -62,16 +62,40 @@ export async function onRequest(context) {
     if (!release) return errorResponse("No stable MARCO RX6 release is available.", 503);
     if (!asset) return errorResponse("APK variant " + variant + " is missing from release " + release.tag_name + ".", 404);
 
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: asset.browser_download_url,
-        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
-        "CDN-Cache-Control": "no-store",
-        "Cloudflare-CDN-Cache-Control": "no-store",
-        "Content-Disposition": 'attachment; filename="' + fileName + '"',
-        "X-Content-Type-Options": "nosniff"
-      }
+    // Stream the APK through the official download host instead of returning a
+    // redirect. Android DownloadManager can then resume interrupted downloads
+    // against this stable URL without handling GitHub's multi-hop asset redirect.
+    const upstreamHeaders = {
+      Accept: "application/vnd.android.package-archive",
+      "User-Agent": "MARCO-RX6-Download"
+    };
+    const range = context.request.headers.get("Range");
+    if (range) upstreamHeaders.Range = range;
+    const upstream = await fetch(asset.browser_download_url, {
+      method: context.request.method,
+      headers: upstreamHeaders,
+      redirect: "follow"
+    });
+    if (!upstream.ok && upstream.status !== 206) {
+      return errorResponse("GitHub APK host returned HTTP " + upstream.status + ".", 502);
+    }
+
+    const headers = new Headers({
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "CDN-Cache-Control": "no-store",
+      "Cloudflare-CDN-Cache-Control": "no-store",
+      "Content-Type": "application/vnd.android.package-archive",
+      "Content-Disposition": 'attachment; filename="' + fileName + '"',
+      "Accept-Ranges": upstream.headers.get("accept-ranges") || "bytes",
+      "X-Content-Type-Options": "nosniff"
+    });
+    for (const name of ["content-length", "content-range"]) {
+      const value = upstream.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+    return new Response(context.request.method === "HEAD" ? null : upstream.body, {
+      status: upstream.status,
+      headers
     });
   } catch (error) {
     return errorResponse("The APK download could not be started: " +
