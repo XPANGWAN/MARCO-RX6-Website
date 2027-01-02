@@ -55,6 +55,17 @@ export async function onRequest({ env }) {
     const notes = String(release.body || "");
     const codeMatch = notes.match(/(?:version\s*code|رمز\s*الإصدار)\D{0,40}(\d+)/i);
     const versionCode = codeMatch ? Number.parseInt(codeMatch[1], 10) : null;
+    // A normal release announces availability without blocking the app.
+    // Mark a release as mandatory explicitly in its release notes using
+    // "Mandatory-Update: true" or [MANDATORY_UPDATE].
+    const mandatoryMatch = notes.match(/mandatory(?:\s+app)?[-\s]*update\s*[:=]\s*(true|false|yes|no|1|0)/i);
+    const mandatory = mandatoryMatch
+      ? ["true", "yes", "1"].includes(mandatoryMatch[1].toLowerCase())
+      : /\[MANDATORY_UPDATE\]/i.test(notes);
+    const minimumCodeMatch = notes.match(/(?:minimum\s+version\s*code|minimumVersionCode|الحد\s*الأدنى\s*لرمز\s*الإصدار)\D{0,40}(\d+)/i);
+    const minimumVersionCode = minimumCodeMatch
+      ? Number.parseInt(minimumCodeMatch[1], 10)
+      : (mandatory ? versionCode : null);
     const assets = (Array.isArray(release.assets) ? release.assets : []).map(asset => ({
       name: asset.name,
       size: asset.size,
@@ -71,7 +82,8 @@ export async function onRequest({ env }) {
       versionName,
       versionCode,
       tagName: release.tag_name,
-      mandatory: true,
+      mandatory,
+      minimumVersionCode,
       releaseNotes: notes,
       releaseUrl: release.html_url || null,
       downloadPageUrl: DOWNLOAD_PAGE,
